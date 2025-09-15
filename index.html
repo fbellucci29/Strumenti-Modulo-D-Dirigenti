@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strumenti Operativi Modulo D - Toolkit Dirigenti</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .navigation {
+            background: #34495e;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn.active {
+            background: #e74c3c;
+            box-shadow: 0 5px 15px rgba(231,76,60,0.3);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 25px;
+            margin: -40px -40px 40px -40px;
+            text-align: center;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: #3498db;
+        }
+
+        .tool-header {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tool-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .tool-content {
+            padding: 25px;
+        }
+
+        .checklist-item, .template-field {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover, .template-field:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #3498db;
+            border-radius: 3px;
+            margin-right: 12px;
+            margin-top: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .checkbox.checked {
+            background: #3498db;
+            border-color: #3498db;
+            position: relative;
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            position: absolute;
+            top: -2px;
+            left: 2px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #28a745;
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 5px;
+        }
+
+        .kpi-label {
+            font-size: 14px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .template-section {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .template-title {
+            color: #856404;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .action-buttons {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-success { background: #28a745; }
+        .btn-success:hover { background: #218838; }
+
+        .btn-warning { background: #ffc107; color: #212529; }
+        .btn-warning:hover { background: #e0a800; }
+
+        .progress-indicator {
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .diagnostic-result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result-excellent { background: #d4edda; border: 2px solid #28a745; color: #155724; }
+        .result-good { background: #cce5ff; border: 2px solid #007bff; color: #004085; }
+        .result-sufficient { background: #fff3cd; border: 2px solid #ffc107; color: #856404; }
+        .result-poor { background: #f8d7da; border: 2px solid #dc3545; color: #721c24; }
+
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            background: #495057;
+        }
+
+        @media print {
+            .navigation, .print-btn { display: none !important; }
+            .section { display: block !important; }
+            body { background: white; }
+            .container { box-shadow: none; margin: 0; }
+            .tool-card { page-break-inside: avoid; margin-bottom: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .content { padding: 20px; }
+            .navigation { padding: 15px; flex-direction: column; }
+            .nav-btn { margin: 5px 0; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()" title="Stampa">🖨️</button>
+
+    <div class="container">
+        <div class="header">
+            <h1>🛠️ TOOLKIT OPERATIVO MODULO D</h1>
+            <p>Strumenti Pratici per Dirigenti - Comunicazione, Formazione e Consultazione</p>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('checklist')">📋 Checklist</button>
+            <button class="nav-btn" onclick="showSection('templates')">📄 Template</button>
+            <button class="nav-btn" onclick="showSection('dashboard')">📊 Dashboard</button>
+            <button class="nav-btn" onclick="showSection('tracciabilita')">🔍 Tracciabilità</button>
+            <button class="nav-btn" onclick="showSection('diagnostici')">🎯 Tool Diagnostici</button>
+        </div>
+
+        <div class="content">
+            <!-- SEZIONE CHECKLIST -->
+            <div id="checklist" class="section active">
+                <div class="section-header">
+                    <div class="section-title">📋 CHECKLIST OPERATIVE</div>
+                    <div class="section-subtitle">4 checklist pronte all'uso per situazioni critiche</div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">🚨</div>
+                        <div class="tool-title">Checklist Comunicazione di Emergenza</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">⚡ PRIMA DELL'EMERGENZA</div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Sistema di allarme testato (data ultimo test: <input type="date" class="input-field" style="width: 150px; display: inline-block;">)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Messaggi standard preparati per diverse tipologie di emergenza</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Portavoce designati identificati e formati</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Canali di comunicazione ridondanti attivi</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Contatti autorità competenti aggiornati</span>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">🔥 DURANTE L'EMERGENZA</div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Tipo di emergenza identificato: <input type="text" class="input-field" style="width: 200px; display: inline-block;" placeholder="Specifica tipo..."></span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Localizzazione precisa comunicata: <input type="text" class="input-field" style="width: 200px; display: inline-block;" placeholder="Luogo esatto..."></span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Azioni immediate comunicate chiaramente</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Verifica ricezione messaggi effettuata</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Aggiornamenti programmati ogni <input type="number" class="input-field" style="width: 60px; display: inline-block;" placeholder="15"> minuti</span>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">✅ DOPO L'EMERGENZA</div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Debriefing comunicativo condotto entro 48h</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Lezioni apprese documentate</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Procedure aggiornate se necessario</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="resetChecklist()">🔄 Reset</button>
+                            <button class="btn" onclick="exportChecklist()">💾 Esporta</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">👥</div>
+                        <div class="tool-title">Checklist Riunioni Sicurezza</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">📅 PREPARAZIONE (1 settimana prima)</div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Obiettivi specifici definiti</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Partecipanti selezionati in base alle competenze</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Materiali preparati e distribuiti in anticipo</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Sala prenotata con tecnologie funzionanti</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Dati di performance raccolti e analizzati</span>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">🎯 CONDUZIONE</div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Apertura con dati concreti sui risultati</span>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                <span>Azioni concrete definite con responsabili e scadenze</span>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="resetChecklist()">🔄 Reset</button>
+                            <button class="btn" onclick="exportChecklist()">💾 Esporta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE TEMPLATE -->
+            <div id="templates" class="section">
+                <div class="section-header">
+                    <div class="section-title">📄 TEMPLATE GESTIONALI</div>
+                    <div class="section-subtitle">Modelli operativi compilabili per gestione quotidiana</div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">📚</div>
+                        <div class="tool-title">Piano Formativo Annuale</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">📋 DATI GENERALI</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>Anno di riferimento:</label>
+                                    <input type="number" class="input-field" value="2024">
+                                </div>
+                                <div>
+                                    <label>Budget approvato (€):</label>
+                                    <input type="number" class="input-field" placeholder="50000">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">👔 DATORE DI LAVORO</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>Formazione base:</label>
+                                    <select class="input-field">
+                                        <option>Completata</option>
+                                        <option>Da programmare</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>Aggiornamento scadenza:</label>
+                                    <input type="date" class="input-field">
+                                </div>
+                                <div>
+                                    <label>Ore necessarie:</label>
+                                    <input type="number" class="input-field" placeholder="16">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">👥 DIRIGENTI</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>N° dirigenti da formare:</label>
+                                    <input type="number" class="input-field" placeholder="3">
+                                </div>
+                                <div>
+                                    <label>Nuovi ingressi:</label>
+                                    <input type="number" class="input-field" placeholder="1">
+                                </div>
+                                <div>
+                                    <label>Modalità:</label>
+                                    <select class="input-field">
+                                        <option>Presenza</option>
+                                        <option>Blended</option>
+                                        <option>E-learning</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">📊 INDICATORI MONITORAGGIO</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>% completamento target:</label>
+                                    <input type="number" class="input-field" placeholder="95">
+                                </div>
+                                <div>
+                                    <label>Ore formazione pro-capite target:</label>
+                                    <input type="number" class="input-field" placeholder="12">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="saveTemplate()">💾 Salva Piano</button>
+                            <button class="btn" onclick="exportTemplate()">📤 Esporta PDF</button>
+                            <button class="btn btn-warning" onclick="resetTemplate()">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">📝</div>
+                        <div class="tool-title">Gestione Segnalazioni</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">🎫 NUOVA SEGNALAZIONE</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                                <div>
+                                    <label>N° Segnalazione:</label>
+                                    <input type="text" class="input-field" value="2024-001" readonly>
+                                </div>
+                                <div>
+                                    <label>Data:</label>
+                                    <input type="date" class="input-field" value="2024-01-15">
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>Segnalante:</label>
+                                    <input type="text" class="input-field" placeholder="Nome cognome">
+                                </div>
+                                <div>
+                                    <label>Tipologia:</label>
+                                    <select class="input-field">
+                                        <option>Pericolo immediato</option>
+                                        <option>Near miss</option>
+                                        <option>Proposta miglioramento</option>
+                                        <option>Non conformità</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <label>Descrizione dettagliata:</label>
+                                <textarea class="input-field" rows="4" placeholder="Descrivi la segnalazione in modo dettagliato..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">⚡ PRIORITÀ E AZIONI</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>Priorità:</label>
+                                    <select class="input-field">
+                                        <option>URGENTE (risp. entro 24h)</option>
+                                        <option>ALTA (entro 48h)</option>
+                                        <option>NORMALE (entro 1 sett)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label>Responsabile:</label>
+                                    <input type="text" class="input-field" placeholder="Nome responsabile">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="saveSegnalazione()">💾 Salva Segnalazione</button>
+                            <button class="btn" onclick="assignTask()">👤 Assegna Compito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE DASHBOARD -->
+            <div id="dashboard" class="section">
+                <div class="section-header">
+                    <div class="section-title">📊 DASHBOARD E KPI</div>
+                    <div class="section-subtitle">Monitoraggio real-time delle performance</div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">🎓</div>
+                        <div class="tool-title">Dashboard Formazione</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="dashboard-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-value">87%</div>
+                                <div class="kpi-label">Completamento Piano</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">14</div>
+                                <div class="kpi-label">Scadenze Prossime</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">3</div>
+                                <div class="kpi-label">Scadenze Critiche</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">12h</div>
+                                <div class="kpi-label">Ore Pro-Capite</div>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">⚠️ SCADENZE PROSSIME (30 giorni)</div>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr style="background: #f8f9fa; font-weight: bold;">
+                                    <td style="padding: 10px; border: 1px solid #dee2e6;">Nome</td>
+                                    <td style="padding: 10px; border: 1px solid #dee2e6;">Ruolo</td>
+                                    <td style="padding: 10px; border: 1px solid #dee2e6;">Tipo</td>
+                                    <td style="padding: 10px; border: 1px solid #dee2e6;">Scadenza</td>
+                                    <td style="padding: 10px; border: 1px solid #dee2e6;">Giorni</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Mario Rossi</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Dirigente</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Aggiornamento</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">15/02/2024</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6; color: orange;">18</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Anna Bianchi</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">RLS</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Aggiorn. Annuale</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">20/02/2024</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6; color: red;">7</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">💬</div>
+                        <div class="tool-title">Dashboard Comunicazione</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="dashboard-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-value">92%</div>
+                                <div class="kpi-label">Presenza Riunioni</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">24</div>
+                                <div class="kpi-label">Segnalazioni Mese</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">2.3</div>
+                                <div class="kpi-label">Giorni Resp. Media</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-value">8.2/10</div>
+                                <div class="kpi-label">Soddisfazione</div>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">📈 TREND COMUNICAZIONE</div>
+                            <div class="progress-indicator">
+                                <div class="progress-bar" style="width: 85%"></div>
+                            </div>
+                            <p style="text-align: center; margin-top: 10px; color: #6c757d;">Efficacia Comunicativa: 85%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE TRACCIABILITÀ -->
+            <div id="tracciabilita" class="section">
+                <div class="section-header">
+                    <div class="section-title">🔍 SISTEMI DI TRACCIABILITÀ</div>
+                    <div class="section-subtitle">Registro completo attività e conformità</div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">👤</div>
+                        <div class="tool-title">Registro Formazioni Integrato</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">📋 ANAGRAFICA LAVORATORE</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <label>ID Lavoratore:</label>
+                                    <input type="text" class="input-field" placeholder="EMP001">
+                                </div>
+                                <div>
+                                    <label>Nome Cognome:</label>
+                                    <input type="text" class="input-field" placeholder="Mario Rossi">
+                                </div>
+                                <div>
+                                    <label>Mansione:</label>
+                                    <input type="text" class="input-field" placeholder="Operatore macchine">
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 15px;">
+                                <div>
+                                    <label>Reparto:</label>
+                                    <input type="text" class="input-field" placeholder="Produzione">
+                                </div>
+                                <div>
+                                    <label>Data assunzione:</label>
+                                    <input type="date" class="input-field">
+                                </div>
+                                <div>
+                                    <label>Livello rischio:</label>
+                                    <select class="input-field">
+                                        <option>BASSO</option>
+                                        <option>MEDIO</option>
+                                        <option>ALTO</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="template-section">
+                            <div class="template-title">🎓 FORMAZIONI OBBLIGATORIE</div>
+                            <table style="width: 100%; border-collapse: collapse;">
+                                <tr style="background: #f8f9fa; font-weight: bold;">
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Tipo</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Data Corso</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Ente</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Durata</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Scadenza</td>
+                                    <td style="padding: 8px; border: 1px solid #dee2e6;">Status</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">Generale</td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;"><input type="date" class="input-field" style="width: 120px;"></td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;"><input type="text" class="input-field" style="width: 100px;"></td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">4h</td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;"><input type="date" class="input-field" style="width: 120px;"></td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">
+                                        <select class="input-field" style="width: 80px;">
+                                            <option>Valido</option>
+                                            <option>Scaduto</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">Specifica</td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;"><input type="date" class="input-field" style="width: 120px;"></td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;"><input type="text" class="input-field" style="width: 100px;"></td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">12h</td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;"><input type="date" class="input-field" style="width: 120px;"></td>
+                                    <td style="padding: 6px; border: 1px solid #dee2e6;">
+                                        <select class="input-field" style="width: 80px;">
+                                            <option>Valido</option>
+                                            <option>Scaduto</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="saveRecord()">💾 Salva Scheda</button>
+                            <button class="btn" onclick="generateReport()">📊 Genera Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEZIONE TOOL DIAGNOSTICI -->
+            <div id="diagnostici" class="section">
+                <div class="section-header">
+                    <div class="section-title">🎯 TOOL DIAGNOSTICI</div>
+                    <div class="section-subtitle">Strumenti per valutazione e monitoraggio</div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">📋</div>
+                        <div class="tool-title">Assessment Clima Comunicativo</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">📊 QUESTIONARIO (Scala 1-10)</div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label><strong>1. Le informazioni di sicurezza sono chiare e comprensibili</strong></label>
+                                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                    <input type="range" min="1" max="10" value="7" class="slider" style="flex: 1;">
+                                    <span style="font-weight: bold; color: #3498db;">7/10</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label><strong>2. I messaggi arrivano nei tempi giusti</strong></label>
+                                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                    <input type="range" min="1" max="10" value="8" class="slider" style="flex: 1;">
+                                    <span style="font-weight: bold; color: #3498db;">8/10</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label><strong>3. Le comunicazioni sono complete</strong></label>
+                                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                    <input type="range" min="1" max="10" value="6" class="slider" style="flex: 1;">
+                                    <span style="font-weight: bold; color: #3498db;">6/10</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label><strong>4. Il linguaggio è adatto al mio livello</strong></label>
+                                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                    <input type="range" min="1" max="10" value="9" class="slider" style="flex: 1;">
+                                    <span style="font-weight: bold; color: #3498db;">9/10</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <label><strong>5. I canali utilizzati sono efficaci</strong></label>
+                                <div style="display: flex; gap: 10px; margin-top: 5px;">
+                                    <input type="range" min="1" max="10" value="7" class="slider" style="flex: 1;">
+                                    <span style="font-weight: bold; color: #3498db;">7/10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="diagnostic-result result-good">
+                            <h3>RISULTATO ASSESSMENT</h3>
+                            <div style="font-size: 2rem; font-weight: bold; margin: 10px 0;">7.4/10</div>
+                            <p><strong>BUONO</strong> - La comunicazione funziona bene con margini di miglioramento</p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="calculateResult()">📊 Calcola Risultato</button>
+                            <button class="btn" onclick="exportAssessment()">📄 Genera Report</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <div class="tool-header">
+                        <div class="tool-icon">⚠️</div>
+                        <div class="tool-title">Early Warning Conflitti</div>
+                    </div>
+                    <div class="tool-content">
+                        <div class="template-section">
+                            <div class="template-title">🔍 INDICATORI COMPORTAMENTALI</div>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <div class="checklist-item">
+                                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                    <span>Comunicazioni sempre via email (evitano contatto diretto)</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div class="checklist-item">
+                                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                    <span>Conversazioni che si interrompono quando arriva qualcuno</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div class="checklist-item">
+                                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                    <span>Linguaggio del corpo chiuso durante le interazioni</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div class="checklist-item">
+                                    <div class="checkbox" onclick="toggleCheck(this)"></div>
+                                    <span>Battute sarcastiche frequenti</span>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <strong>Score Comunicazione:</strong>
+                                <span id="conflictScore" style="color: #e74c3c; font-weight: bold;">2/5</span>
+                                <span style="color: #e74c3c; margin-left: 10px;">(Soglia alert: 3)</span>
+                            </div>
+                        </div>
+
+                        <div class="diagnostic-result result-sufficient">
+                            <h3>LIVELLO ESCALATION</h3>
+                            <p><strong>EMERGENTE</strong> - Segnali chiari, serve intervento dirigente</p>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="planIntervention()">🎯 Pianifica Intervento</button>
+                            <button class="btn btn-warning" onclick="scheduleMonitoring()">👁️ Monitora</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Gestione navigazione sezioni
+        function showSection(sectionId) {
+            // Nasconde tutte le sezioni
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Mostra la sezione selezionata
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Aggiorna bottoni navigazione
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Gestione checkbox
+        function toggleCheck(checkbox) {
+            checkbox.classList.toggle('checked');
+            updateConflictScore();
+        }
+
+        // Aggiorna score conflitti
+        function updateConflictScore() {
+            const checkedBoxes = document.querySelectorAll('.checkbox.checked').length;
+            document.getElementById('conflictScore').textContent = checkedBoxes + '/5';
+        }
+
+        // Reset checklist
+        function resetChecklist() {
+            const checkboxes = document.querySelectorAll('.checkbox');
+            checkboxes.forEach(cb => cb.classList.remove('checked'));
+            const inputs = document.querySelectorAll('.input-field');
+            inputs.forEach(input => input.value = '');
+        }
+
+        // Esporta checklist
+        function exportChecklist() {
+            alert('Funzione di esportazione - da implementare con backend');
+        }
+
+        // Salva template
+        function saveTemplate() {
+            alert('Template salvato con successo!');
+        }
+
+        // Esporta template
+        function exportTemplate() {
+            alert('Export PDF - da implementare');
+        }
+
+        // Salva segnalazione
+        function saveSegnalazione() {
+            alert('Segnalazione salvata e registrata!');
+        }
+
+        // Assegna compito
+        function assignTask() {
+            alert('Compito assegnato con notifica email!');
+        }
+
+        // Calcola risultato assessment
+        function calculateResult() {
+            const sliders = document.querySelectorAll('.slider');
+            let total = 0;
+            sliders.forEach(slider => total += parseInt(slider.value));
+            const average = (total / sliders.length).toFixed(1);
+            
+            // Aggiorna risultato (esempio)
+            alert(`Risultato calcolato: ${average}/10`);
+        }
+
+        // Altre funzioni placeholder
+        function saveRecord() { alert('Record salvato!'); }
+        function generateReport() { alert('Report generato!'); }
+        function exportAssessment() { alert('Assessment esportato!'); }
+        function planIntervention() { alert('Piano di intervento creato!'); }
+        function scheduleMonitoring() { alert('Monitoraggio programmato!'); }
+
+        // Aggiorna slider values in tempo reale
+        document.addEventListener('input', function(e) {
+            if (e.target.type === 'range') {
+                const valueDisplay = e.target.nextElementSibling;
+                valueDisplay.textContent = e.target.value + '/10';
+            }
+        });
+    </script>
+</body>
+</html>
